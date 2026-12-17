@@ -8,8 +8,7 @@ import dev.langchain4j.model.openai.OpenAiChatModel;
 public class OpenAiChatModelMain {
     public static void main(String[] args) {
 
-        //SystemMessage systemMessage =  SystemMessage.systemMessage("You are a Java assistant. use examples to answer questions about Java programming.");
-        SystemMessage systemMessage =  SystemMessage.systemMessage("You are a Java assistant and explain in one line.");
+        SystemMessage systemMessage =  SystemMessage.systemMessage("You are a Java assistant. use examples to answer questions about Java programming.");
         UserMessage userMessage = UserMessage.userMessage("Explain Java.");
 
         ChatModel model = OpenAiChatModel.builder()

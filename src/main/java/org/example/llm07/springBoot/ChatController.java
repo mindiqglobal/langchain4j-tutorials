@@ -23,7 +23,7 @@ public class ChatController {
     }
 
     @GetMapping(value = "/explain")
-    public String explain(@RequestParam String message) {
-        return javaAssistance.explain(message);
+    public String explain(@RequestParam String topic) {
+        return javaAssistance.explain(topic);
     }
 }

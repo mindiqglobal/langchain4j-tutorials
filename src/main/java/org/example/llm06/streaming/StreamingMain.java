@@ -16,7 +16,7 @@ public class StreamingMain {
                 .build();
 
         CountDownLatch latch = new CountDownLatch(1);
-        chatModel.chat("Explain Java in 5 lines.", new StreamingCallback(latch));
+        chatModel.chat("Explain Java in 40 lines.", new StreamingCallback(latch));
 
         latch.await();
     }

@@ -39,7 +39,7 @@ public class MCPClientMain {
                 .build();
 
         McpClient client = DefaultMcpClient.builder()
-                .key("CourseServer")
+                .key("file system")
                 .transport(transport)
                 .build();
 
@@ -47,12 +47,19 @@ public class MCPClientMain {
                 .mcpClients(client)
                 .build();
 
+        /*FileAssistance assistance = AiServices.builder(FileAssistance.class)
+                .chatModel(model)
+                .toolProvider(toolProvider)
+                .build();*/
+
         CourseAssistance assistance = AiServices.builder(CourseAssistance.class)
                 .chatModel(model)
                 .toolProvider(toolProvider)
                 .build();
 
         String response = assistance.chat("Please share the list of all course that you provide along with duration and prices.");
+        //String response = assistance.chat("Please share the list of all files.");
+        //String response = assistance.chat("Please share the command to insert the data in employee table based on mysql_Interview file.");
         System.out.println(response);
 
     }
