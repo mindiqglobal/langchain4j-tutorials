@@ -62,33 +62,41 @@ public final class RAGConfig {
      * The result is cached on disk; delete target/embedding-store.json to rebuild it.
      */
     public static InMemoryEmbeddingStore<TextSegment> createInMemoryEmbeddingStore() {
-        if (Files.exists(EMBEDDING_STORE_PATH)) {
-            System.out.println("Loading cached embeddings from " + EMBEDDING_STORE_PATH);
+        // 1. If the embedding store was cached on disk, load it instead of re-embedding the PDF.
+        if (Files.exists(EMBEDDING_STORE_PATH))
             return InMemoryEmbeddingStore.fromFile(EMBEDDING_STORE_PATH);
-        }
 
-        // 1. LOAD + PARSE: read the PDF and extract its text into a Document
-        if (!Files.exists(PDF_PATH))
-            throw new IllegalStateException("PDF not found: " + PDF_PATH.toAbsolutePath());
+        // 2. LOAD + PARSE: read the PDF and extract its text into a Document
+        Document document = loadDocument();
 
-        Document document = FileSystemDocumentLoader.loadDocument(PDF_PATH, new ApachePdfBoxDocumentParser());
-        System.out.printf("Loaded PDF: %,d characters%n", document.text().length());
+        // 3. SPLIT: break the long text into small overlapping chunks. "recursive" tries paragraphs first, then lines, then sentences, then words.
+        List<TextSegment> segments = splitDocument(document);
 
-        // 2. SPLIT: break the long text into small overlapping chunks.
-        //    "recursive" tries paragraphs first, then lines, then sentences, then words.
-        DocumentSplitter splitter = DocumentSplitters.recursive( CHUNK_SIZE, CHUNK_OVERLAP);
-        List<TextSegment> segments = splitter.split(document);
-        System.out.printf("Split into %d chunks%n", segments.size());
-
-        // 3. EMBED: turn every chunk into a vector (a list of 384 numbers that captures meaning)
+        // 4. EMBED: turn every chunk into a vector (a list of 384 numbers that captures meaning)
         List<Embedding> embeddings = EMBEDDING_MODEL.embedAll(segments).content();
 
-        // 4. STORE: keep vectors + original text together so we can search them later
+        // 5. STORE: keep vectors + original text together so we can search them later
         InMemoryEmbeddingStore<TextSegment> store = new InMemoryEmbeddingStore<>();
         store.addAll(embeddings, segments);
 
         store.serializeToFile(EMBEDDING_STORE_PATH);
         System.out.println("Saved embeddings to " + EMBEDDING_STORE_PATH);
         return store;
+    }
+
+    public static Document loadDocument() {
+        if (!Files.exists(PDF_PATH))
+            throw new IllegalStateException("PDF not found: " + PDF_PATH.toAbsolutePath());
+
+        Document document = FileSystemDocumentLoader.loadDocument(PDF_PATH, new ApachePdfBoxDocumentParser());
+        System.out.printf("Loaded PDF: %,d characters%n", document.text().length());
+        return document;
+    }
+
+    public static List<TextSegment> splitDocument(Document document) {
+        DocumentSplitter splitter = DocumentSplitters.recursive(CHUNK_SIZE, CHUNK_OVERLAP);
+        List<TextSegment> segments = splitter.split(document);
+        System.out.printf("Split into %d chunks%n", segments.size());
+        return segments;
     }
 }
