@@ -19,8 +19,8 @@ public class RAGInMemoryMain {
                 .apiKey(System.getenv("DEEPSEEKAI_API_KEY"))
                 .baseUrl(System.getenv("DEEPSEEKAI_BASE_URL"))
                 .modelName(System.getenv("DEEPSEEKAI_MODEL_NAME"))
-                .temperature(1.0)
-                .maxCompletionTokens(40)
+                .temperature(RAGConfig.TEMPERATURE)
+                .maxCompletionTokens(RAGConfig.MAX_TOKENS)
                 .build();
 
         // --- Retriever: knows how to find relevant chunks for a question ---

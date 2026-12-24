@@ -2,6 +2,7 @@ package org.example.llm15.agenticWorkflow;
 
 import dev.langchain4j.agentic.AgenticServices;
 import dev.langchain4j.model.openai.OpenAiChatModel;
+import org.example.llm18.rag.inMemory.RAGConfig;
 
 public class AgenticWorkflowMain {
     public static void main(String[] args) {
@@ -9,8 +10,8 @@ public class AgenticWorkflowMain {
                 .apiKey(System.getenv("DEEPSEEKAI_API_KEY"))
                 .baseUrl(System.getenv("DEEPSEEKAI_BASE_URL"))
                 .modelName(System.getenv("DEEPSEEKAI_MODEL_NAME"))
-                .temperature(1.0)
-                .maxCompletionTokens(40)
+                .temperature(RAGConfig.TEMPERATURE)
+                .maxCompletionTokens(RAGConfig.MAX_TOKENS)
                 .build();
 
         CourseAdvisorAgent advisorAgent = AgenticServices.agentBuilder(CourseAdvisorAgent.class)

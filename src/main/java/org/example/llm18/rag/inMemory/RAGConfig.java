@@ -47,7 +47,7 @@ public final class RAGConfig {
     public static final double MIN_SCORE = 0.62;
 
     /** Upper limit for the length of an answer, in tokens. */
-    //public static final int MAX_TOKENS = 4096;
+    public static final int MAX_TOKENS = 4096;
 
     /** Low temperature = answers stick closely to the retrieved text. */
     public static final double TEMPERATURE = 0.2;

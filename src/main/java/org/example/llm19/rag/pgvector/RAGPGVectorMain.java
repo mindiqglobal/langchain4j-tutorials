@@ -22,8 +22,8 @@ public class RAGPGVectorMain {
                 .apiKey(System.getenv("DEEPSEEKAI_API_KEY"))
                 .baseUrl(System.getenv("DEEPSEEKAI_BASE_URL"))
                 .modelName(System.getenv("DEEPSEEKAI_MODEL_NAME"))
-                .temperature(1.0)
-                .maxCompletionTokens(40)
+                .temperature(RAGConfig.TEMPERATURE)
+                .maxCompletionTokens(RAGConfig.MAX_TOKENS)
                 .build();
 
         // --- Retriever: embeds the question, then runs a similarity search in PostgreSQL ---
@@ -37,7 +37,7 @@ public class RAGPGVectorMain {
         PdfAssistant assistant = AiServices.builder(PdfAssistant.class)
                 .chatModel(chatModel)
                 .contentRetriever(retriever)
-                .chatMemory(MessageWindowChatMemory.withMaxMessages(10))
+                .chatMemory(RAGConfig.CHAT_MEMORY)
                 .build();
 
         Scanner scanner = new Scanner(System.in);

@@ -8,6 +8,7 @@ import dev.langchain4j.mcp.client.transport.stdio.StdioMcpTransport;
 import dev.langchain4j.model.openai.OpenAiChatModel;
 import dev.langchain4j.service.AiServices;
 import org.example.llm10.mcpClient.CourseAssistance;
+import org.example.llm18.rag.inMemory.RAGConfig;
 
 import java.util.List;
 
@@ -19,8 +20,8 @@ public class MCPConfig {
                 .apiKey(System.getenv("DEEPSEEKAI_API_KEY"))
                 .baseUrl(System.getenv("DEEPSEEKAI_BASE_URL"))
                 .modelName(System.getenv("DEEPSEEKAI_MODEL_NAME"))
-                .temperature(1.0)
-                .maxCompletionTokens(40)
+                .temperature(RAGConfig.TEMPERATURE)
+                .maxCompletionTokens(RAGConfig.MAX_TOKENS)
                 .build();
     }
 
