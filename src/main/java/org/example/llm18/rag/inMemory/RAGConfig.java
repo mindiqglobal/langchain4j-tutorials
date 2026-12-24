@@ -25,7 +25,7 @@ import java.util.List;
 public final class RAGConfig {
 
     // The PDF we want to ask questions about.
-    public static final Path PDF_PATH = Path.of("src/main/resources/LangChain4j_Interactive_Learning_Guide.pdf");
+    public static final Path PDF_PATH = Path.of("src/main/resources/LangChain4j_Learning_Guide.pdf");
 
     /** Where the embeddings are cached so we don't re-embed the PDF on every run. */
     public static final Path EMBEDDING_STORE_PATH = Path.of("target/embedding-store.json");
